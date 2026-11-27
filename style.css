@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #202536;
+  background: #f4f6fb;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(circle at 15% 10%, #e6eaff 0, transparent 32%),
+    radial-gradient(circle at 90% 85%, #e4f5f0 0, transparent 28%),
+    #f4f6fb;
+}
+
+.todo-app {
+  width: min(100%, 590px);
+  padding: 38px;
+  border: 1px solid #e8eaf1;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 22px 70px rgba(35, 47, 82, 0.09);
+}
+
+.app-header { margin-bottom: 28px; }
+.eyebrow {
+  margin: 0 0 9px;
+  color: #6475d8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+h1, h2 { font-family: 'Manrope', sans-serif; }
+h1 { margin: 0; font-size: clamp(30px, 6vw, 38px); letter-spacing: -1.5px; }
+.subtitle { margin: 8px 0 0; color: #858b9b; font-size: 14px; }
+
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.todo-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 15px 16px;
+  border: 1px solid #e3e6ef;
+  border-radius: 12px;
+  outline: none;
+  color: #202536;
+  font: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+.todo-form input:focus {
+  border-color: #7180e5;
+  box-shadow: 0 0 0 3px rgba(113, 128, 229, .13);
+}
+.todo-form button {
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #596bd5;
+  color: white;
+  font: 600 14px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.todo-form button:hover { background: #485ac4; }
+.todo-form button:active { transform: scale(.97); }
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.list-heading h2 { margin: 0; font-size: 17px; }
+.task-count { color: #969bab; font-size: 12px; }
+
+.filters { display: flex; gap: 7px; margin: 18px 0 12px; }
+.filter-btn {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #858b9b;
+  font: 500 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+.filter-btn:hover { background: #f2f3fb; }
+.filter-btn.active { background: #eef0ff; color: #5365cf; }
+
+.todo-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 13px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  animation: appear .18s ease-out;
+}
+@keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: #596bd5;
+  cursor: pointer;
+}
+.todo-text { flex: 1; overflow-wrap: anywhere; font-size: 14px; }
+.todo-item.completed .todo-text { color: #a3a8b5; text-decoration: line-through; }
+.delete-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a1a6b3;
+  font-size: 19px;
+  cursor: pointer;
+}
+.delete-btn:hover { background: #fff0f0; color: #d44e5b; }
+.empty-state { padding: 24px 8px; color: #9a9faf; text-align: center; font-size: 13px; }
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #edf0f5;
+  color: #969bab;
+  font-size: 12px;
+}
+.clear-btn {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #6976c8;
+  font: 500 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+.clear-btn:hover { color: #3f50b5; text-decoration: underline; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 520px) {
+  body { padding: 20px 12px; }
+  .todo-app { padding: 25px 19px; border-radius: 18px; }
+  .todo-form { flex-direction: column; }
+  .todo-form button { min-height: 46px; }
+}

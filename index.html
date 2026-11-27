@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Todo List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="todo-app">
+    <header class="app-header">
+      <p class="eyebrow">STAY ORGANIZED</p>
+      <h1>My Todo List</h1>
+      <p class="subtitle">Small steps make big progress.</p>
+    </header>
+
+    <form id="todo-form" class="todo-form">
+      <label class="sr-only" for="todo-input">Enter a task</label>
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+        maxlength="120"
+        required
+      >
+      <button type="submit">Add task</button>
+    </form>
+
+    <section class="list-section" aria-label="Your tasks">
+      <div class="list-heading">
+        <h2>Your tasks</h2>
+        <span id="task-count" class="task-count">0 tasks</span>
+      </div>
+
+      <div class="filters" aria-label="Filter tasks">
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="active">Active</button>
+        <button class="filter-btn" type="button" data-filter="completed">Completed</button>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-state" class="empty-state">No tasks here yet. Add one above to get started.</p>
+    </section>
+
+    <footer class="app-footer">
+      <span id="remaining-count">0 tasks left</span>
+      <button id="clear-completed" class="clear-btn" type="button">Clear completed</button>
+    </footer>
+  </main>
+</body>
+</html>
